@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f3e7d7;
+  --color-cream-50: #fbf5ec;
+  --color-cream-200: #eadbc6;
+  --color-berry: #e0367d;
+  --color-berry-600: #c42468;
+  --color-berry-200: #f6c3d7;
+  --color-berry-100: #fbe3ec;
+  --color-leaf: #7e9f3e;
+  --color-leaf-100: #e4edcf;
+  --color-plum: #4a1f37;
+  --font-display: "Chewy", "Comic Sans MS", cursive;
+  --font-sans: "Archivo", system-ui, sans-serif;
+}
+
+html { background-color: var(--color-cream); }
+
+body {
+  margin: 0;
+  color: var(--color-plum);
+  font-family: var(--font-sans);
+  background-color: var(--color-cream);
+  /* paper grain */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 0.10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* hand-drawn crayon edge, uses the #crayon filter rendered in App */
+.crayon { filter: url(#crayon); }
+
+.card {
+  background: var(--color-cream-50);
+  border: 2.5px solid var(--color-berry);
+  border-radius: 1.5rem;
+  box-shadow: 4px 4px 0 var(--color-berry);
+}
+
+.label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-berry);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  padding: 0.55rem 1.2rem;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 2.5px solid var(--color-berry);
+  background: var(--color-berry);
+  color: var(--color-cream-50);
+  box-shadow: 3px 3px 0 var(--color-plum);
+  transition: transform 0.08s, box-shadow 0.08s, background 0.15s;
+  cursor: pointer;
+}
+.btn:hover { background: var(--color-berry-600); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--color-plum); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-ghost { background: var(--color-cream-50); color: var(--color-berry); }
+.btn-ghost:hover { background: var(--color-berry-100); }
+.btn-leaf { background: var(--color-leaf); border-color: var(--color-leaf); }
+.btn-leaf:hover { background: #6b8a32; }
+.btn-sm { padding: 0.3rem 0.8rem; font-size: 0.72rem; box-shadow: 2px 2px 0 var(--color-plum); }
+
+.input {
+  width: 100%;
+  border-radius: 0.9rem;
+  border: 2px solid var(--color-berry-200);
+  background: #fffaf3;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.9rem;
+  color: var(--color-plum);
+  outline: none;
+}
+.input:focus { border-color: var(--color-berry); }
+.input::placeholder { color: #b08a98; }
+
+@keyframes floaty { 0%,100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-6px) rotate(var(--r, 0deg)); } }
+.floaty { animation: floaty 4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .floaty { animation: none; } }
+
+/* mouse pet */
+@keyframes pet-hop { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes pet-step-l { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-2px); } }
+@keyframes pet-step-r { 0%,100% { transform: translateX(0); } 50% { transform: translateX(2px); } }
+@keyframes pet-breathe { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(0.95); } }
+@keyframes pet-blink { 0%,92%,100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes pet-z { 0% { opacity: 0; transform: translate(0,4px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(6px,-8px); } }
+.pet-run { animation: pet-hop 0.6s ease-in-out infinite; }
+.pet-run .pet-foot-l { animation: pet-step-l 0.6s linear infinite; }
+.pet-run .pet-foot-r { animation: pet-step-r 0.6s linear infinite; }
+.pet-sleep { transform-origin: 50% 100%; animation: pet-breathe 2.4s ease-in-out infinite; }
+.pet-idle .pet-eyes { transform-box: fill-box; transform-origin: center; animation: pet-blink 3.5s infinite; }
+.pet-zzz { animation: pet-z 2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .pet-run, .pet-sleep, .pet-zzz, .pet-run .pet-foot-l, .pet-run .pet-foot-r { animation: none; } }
+
+/* page transition */
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.page-enter { animation: page-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) { .page-enter { animation: none; } }

@@ -183,7 +183,7 @@ export default function Planner() {
   const askNotif = async () => setNotif(await Notification.requestPermission())
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[360px_1fr]">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[360px_1fr]">
       <aside className="space-y-5">
         <form onSubmit={submit} className="card relative space-y-3 p-5">
           <Star className="absolute -left-2 -top-3 w-7 -rotate-12 text-berry" />

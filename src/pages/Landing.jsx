@@ -1,7 +1,6 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { useMusic } from '../music.jsx'
-import { DoodleScatter, Heart, Sparkle, Star, Strawberry } from '../components/Doodles.jsx'
+import { DoodleScatter, Heart, Star, Strawberry } from '../components/Doodles.jsx'
+import Footer from '../components/Footer.jsx'
 
 const features = [
   ['Read & focus', 'Open your PDF right here. The timer pauses itself when you wander off to another tab.'],
@@ -13,29 +12,11 @@ const features = [
 ]
 
 export default function Landing() {
-  const { ready, started, play } = useMusic()
-
-  // Browsers only allow sound after you interact with the page,
-  // so the song starts on your first click or key press here.
-  useEffect(() => {
-    if (!ready || started) return
-    const start = (e) => {
-      if (e.target.closest?.('button')) return // let the player's own button handle itself
-      play()
-    }
-    window.addEventListener('pointerdown', start, { once: true })
-    window.addEventListener('keydown', start, { once: true })
-    return () => {
-      window.removeEventListener('pointerdown', start)
-      window.removeEventListener('keydown', start)
-    }
-  }, [ready, started, play])
-
   return (
     <div className="page-enter min-h-screen">
       <section className="relative mx-auto flex min-h-[88vh] max-w-5xl flex-col items-center justify-center px-4 py-16 text-center">
         <DoodleScatter dense />
-        <div className="label mb-6">Introducing</div>
+        <div className="label mb-10 sm:mb-6">Introducing</div>
 
         <div className="relative">
           <Heart className="floaty absolute -right-6 -top-14 w-16 text-berry sm:-right-10 sm:w-24" style={{ '--r': '12deg' }} />
@@ -48,15 +29,19 @@ export default function Landing() {
           </h1>
         </div>
 
-        <p className="mt-10 max-w-md text-sm font-extrabold uppercase leading-relaxed tracking-[0.14em] text-berry">
+        <p className="crayon mt-10 font-display text-3xl leading-tight text-berry sm:text-4xl">
           A cute little study space
-          <br />
-          timer · planner · music · friends
+        </p>
+        <p className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-display text-xl text-plum/70 sm:text-2xl">
+          <span>timer</span><Star className="w-3 text-leaf" />
+          <span>planner</span><Star className="w-3 text-leaf" />
+          <span>music</span><Star className="w-3 text-leaf" />
+          <span>friends</span>
         </p>
 
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link to="/app/study" className="btn px-7 py-3 text-base">Start studying →</Link>
-          <Link to="/app/room" className="btn btn-ghost px-7 py-3 text-base">Study with friends</Link>
+        <div className="mt-9 flex flex-wrap justify-center gap-4">
+          <Link to="/app/study" className="btn btn-lg">Start studying →</Link>
+          <Link to="/app/room" className="btn btn-ghost btn-lg">Study with friends</Link>
         </div>
       </section>
 
@@ -66,7 +51,7 @@ export default function Landing() {
           <h2 className="crayon font-display text-4xl text-berry">What's inside</h2>
           <Star className="w-5 text-berry" />
         </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {features.map(([title, text], i) => (
             <div
               key={title}
@@ -84,9 +69,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <footer className="flex items-center justify-center gap-2 pb-10 text-xs font-extrabold uppercase tracking-[0.14em] text-berry">
-        <Sparkle className="w-4" /> Made for focused days <Sparkle className="w-4" />
-      </footer>
+      <Footer />
     </div>
   )
 }

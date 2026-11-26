@@ -56,7 +56,7 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
         <Stat label="Studied today" value={fmtShort(studyToday)} tone="leaf" />
         <Stat label="Off time today" value={fmtShort(offToday)} />
         <Stat label="Studied this week" value={fmtShort(weekStudy)} tone="leaf" />
@@ -86,7 +86,7 @@ export default function Dashboard() {
         </div>
       </section>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <section className="card p-5">
           <h2 className="mb-3 font-display text-3xl text-berry">Time by subject</h2>
           {subjects.length === 0 ? (
@@ -126,7 +126,7 @@ export default function Dashboard() {
             <ul className="divide-y-2 divide-dashed divide-berry/20">
               {recent.map((s) => (
                 <li key={s.id} className="flex items-center justify-between py-2 text-sm">
-                  <span className="flex items-center gap-2 truncate">
+                  <span className="flex min-w-0 items-center gap-2 truncate">
                     <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${s.kind === 'study' ? 'bg-leaf' : 'bg-berry'}`} />
                     <span className="truncate font-semibold">{s.label || (s.kind === 'study' ? 'Study' : 'Off time')}</span>
                     <span className="shrink-0 text-xs opacity-60">

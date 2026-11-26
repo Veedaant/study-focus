@@ -241,7 +241,7 @@ function RoomView({ roomId }) {
         {error && <p className="w-full text-sm font-semibold text-berry">⚠ {error}</p>}
       </section>
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_320px]">
         <section className="card overflow-hidden p-0">
           <div className="flex flex-wrap items-center gap-2 border-b-2 border-berry/30 px-4 py-3">
             <label className="btn btn-ghost btn-sm">

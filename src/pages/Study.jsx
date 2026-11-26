@@ -30,7 +30,7 @@ export default function Study() {
   }
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[330px_1fr]">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[330px_1fr]">
       <aside className="space-y-5">
         <section className="card relative p-5 text-center">
           <Star className="absolute -right-2 -top-3 w-7 rotate-12 text-berry" />

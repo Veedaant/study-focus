@@ -67,6 +67,9 @@ export function MusicProvider({ children }) {
   const [petOn, setPetOnState] = useState(() => read(PET_KEY, true))
   const hostRef = useRef(null)
   const ctrlRef = useRef(null)
+  const playingRef = useRef(false)
+  const autoCleanup = useRef(null)
+  const autoTried = useRef(false)
   const firstUri = useRef(toUri(current.id))
 
   useEffect(() => {
@@ -80,7 +83,11 @@ export function MusicProvider({ children }) {
         c.addListener('ready', () => setReady(true))
         c.addListener('playback_update', (e) => {
           setIsPaused(e.data.isPaused)
-          if (!e.data.isPaused) setStarted(true) // e.g. started from inside the Spotify embed
+          playingRef.current = !e.data.isPaused
+          if (!e.data.isPaused) {
+            setStarted(true) // e.g. started from inside the Spotify embed
+            autoCleanup.current?.() // music is on, stop waiting for a first click
+          }
         })
       })
     })
@@ -88,6 +95,31 @@ export function MusicProvider({ children }) {
       cancelled = true
     }
   }, [])
+
+  // Auto-start: try right away; browsers usually block sound until the person has
+  // interacted, so also start on their first click / tap / key press anywhere.
+  // Pressing the player itself means they're in control, so we stop auto-starting.
+  useEffect(() => {
+    if (!ready || autoTried.current) return
+    autoTried.current = true
+    const c = ctrlRef.current
+    const events = ['pointerdown', 'keydown', 'touchstart']
+    const cleanup = () => {
+      events.forEach((ev) => window.removeEventListener(ev, onGesture, true))
+      autoCleanup.current = null
+    }
+    function onGesture(e) {
+      const onDock = e.target?.closest?.('[data-music-dock]')
+      cleanup()
+      if (onDock || playingRef.current) return
+      c.play()
+      setStarted(true)
+    }
+    autoCleanup.current = cleanup
+    events.forEach((ev) => window.addEventListener(ev, onGesture, true))
+    c.play()
+    return () => cleanup()
+  }, [ready])
 
   const play = useCallback(() => {
     const c = ctrlRef.current
@@ -155,7 +187,7 @@ function Vinyl({ spinning }) {
 function MusicDock({ hostRef, expanded, setExpanded }) {
   const { current, isPaused, ready, started, toggle, petOn, setPetOn } = useMusic()
   return (
-    <div className="fixed bottom-3 right-3 z-30 w-[min(330px,calc(100vw-24px))]">
+    <div data-music-dock className="fixed bottom-3 right-3 z-30 w-[min(330px,calc(100vw-24px))]">
       <div
         ref={hostRef}
         className={`mb-2 overflow-hidden rounded-2xl border-2 border-berry transition ${

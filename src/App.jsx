@@ -8,6 +8,7 @@ import Planner from './pages/Planner.jsx'
 import Music from './pages/Music.jsx'
 import { fmt, useTracker } from './store.jsx'
 import { CrayonFilter, Strawberry } from './components/Doodles.jsx'
+import Footer from './components/Footer.jsx'
 
 const Room = lazy(() => import('./pages/Room.jsx'))
 
@@ -55,7 +56,7 @@ function ScrollToTop() {
 function AppLayout() {
   const { pathname } = useLocation()
   return (
-    <div className="min-h-screen pb-44">
+    <div className="min-h-screen">
       <header className="sticky top-0 z-20 bg-cream/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
           <Link to="/" className="flex items-center gap-1.5">
@@ -98,6 +99,7 @@ function AppLayout() {
           </div>
         </Suspense>
       </main>
+      <Footer />
     </div>
   )
 }

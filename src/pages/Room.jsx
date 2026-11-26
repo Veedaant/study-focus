@@ -35,7 +35,21 @@ const getName = () => {
   }
 }
 
+function UnderMaintenance() {
+  return (
+    <div className="card mx-auto max-w-xl space-y-3 p-8 text-center">
+      <div className="text-5xl">🛠️</div>
+      <h2 className="crayon font-display text-4xl text-berry">Study room is under maintenance</h2>
+      <p className="text-sm">
+        We're tidying things up. Please check back soon. Everything else on the site still works. 🍓
+      </p>
+    </div>
+  )
+}
+
 function SetupNeeded() {
+  // Visitors on the live site see a friendly message; the setup steps only show while developing.
+  if (!import.meta.env.DEV) return <UnderMaintenance />
   return (
     <div className="card mx-auto max-w-2xl space-y-3 p-6">
       <h2 className="crayon font-display text-4xl text-berry">Study room needs Firebase</h2>
